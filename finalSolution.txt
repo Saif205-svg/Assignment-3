@@ -1,0 +1,104 @@
+//problem01
+function newPrice(currentPrice , discount ){
+    const discountPrice = (currentPrice * discount)/100;
+    const finalProductPrice = currentPrice - discountPrice;
+
+    if(typeof currentPrice !== 'number' || typeof discount !== 'number' ){
+        return 'Invalid'
+    }
+    return finalProductPrice.toFixed(3);
+}
+
+// problem-2
+function validOtp(otp) {
+    //stor otp length
+    let length = otp.length;
+    //check otp type
+    if(typeof otp !== 'string'){
+        return 'Invalid';
+    }
+
+    // check startswith
+    if(!otp.startsWith('ph-')){
+        return false;
+    }
+
+    //check otp length
+    if(length !== 8){
+        return false;
+    }
+    return true;
+}
+
+//problem-03
+function finalScore(omr){
+    let omrRight = omr.right;
+    let omrWrong = omr.wrong;
+    let omrSkip = omr.skip;
+
+    //check typeOf
+    if( typeof omr !== "object"){
+        return 'Invalid';
+    }
+    if (!("right" in omr) || !("wrong" in omr) || !("skip" in omr)) {
+        return "Invalid";
+    }
+    const total = omrRight+omrWrong+omrSkip;
+    if(total !== 100){
+        return 'Invalid'
+    }
+    const score = (omrRight*1) - (omrWrong * 0.5)
+    return Math.round(score);
+}
+
+//problem-4
+function gonoVote(array) {
+    // check array or not array
+    if(!Array.isArray(array)){
+        return 'Invalid';
+    }
+    let count = {};
+    for(let checkProperty of array){
+       if(count [checkProperty]){
+        count[checkProperty]++;
+       } else{
+        count[checkProperty] = 1;
+       }
+    }
+    let values = Object.values(count)
+    let maxCount = Math.max(...values);
+    let minCount = Math.min(...values);
+    
+    if(maxCount === minCount){
+        return 'equal';
+    } else if(maxCount>=3){
+        return true;
+    } else{
+        return false;
+    }
+}
+
+//problem-5
+function  analyzeText(str) {
+     
+    //check data type 
+    if(typeof str !== 'string'){
+        return 'Invalid';
+    }
+    if(str.trim() === ""){
+        return "Invalid";
+    }
+    let words = str.split(" ");
+    
+    let longWord = "";
+    for(let word of words){
+        if(word.length> longWord.length){
+            longWord = word;
+        }
+    }
+    let totalCharacter = str.split(" ").join("").length;
+    return {
+        longwords: longWord,
+        token: totalCharacter,
+    };
+}
